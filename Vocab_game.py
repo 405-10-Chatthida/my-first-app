@@ -25,6 +25,10 @@ if "ans9_val" not in st.session_state:
 if "ans10_val" not in st.session_state:
     st.session_state.ans10_val = ""
 
+if "is_ended" not in st.session_state:
+    st.session_state.is_ended = False
+
+
 def reset_game():
     st.session_state.ans1_val = ""
     st.session_state.ans2_val = ""
@@ -38,6 +42,7 @@ def reset_game():
     st.session_state.ans10_val = ""
     st.session_state.start = time.time()
     st.session_state.is_ended = False
+
 
 @st.dialog("📊 สรุปผลการเล่นเกม")
 def show_result_dialog(ans1, ans2, ans3, ans4, ans5, ans6, ans7, ans8, ans9, ans10):
@@ -56,71 +61,71 @@ def show_result_dialog(ans1, ans2, ans3, ans4, ans5, ans6, ans7, ans8, ans9, ans
     u_ans10 = ans10.strip().lower()
 
     if u_ans1 == "apple":
-        st.success("✅ ข้อ 1: ถูกต้อง")
+        st.success("ข้อ 1: ถูกต้อง")
         score += 1
     else:
-        st.error(f"❌ ข้อ 1: ยังไม่ถูกต้อง (คุณตอบ '{u_ans1}')")
+        st.error(f"ข้อ 1: ยังไม่ถูกต้อง (คุณตอบ '{u_ans1}')")
 
     if u_ans2 == "fish":
-        st.success("✅ ข้อ 2: ถูกต้อง")
+        st.success("ข้อ 2: ถูกต้อง")
         score += 1
     else:
-        st.error(f"❌ ข้อ 2: ยังไม่ถูกต้อง (คุณตอบ '{u_ans2}')")
+        st.error(f"ข้อ 2: ยังไม่ถูกต้อง (คุณตอบ '{u_ans2}')")
 
     if u_ans3 == "banana":
-        st.success("✅ ข้อ 3: ถูกต้อง")
+        st.success("ข้อ 3: ถูกต้อง")
         score += 1
     else:
-        st.error(f"❌ ข้อ 3: ยังไม่ถูกต้อง (คุณตอบ '{u_ans3}')")
+        st.error(f"ข้อ 3: ยังไม่ถูกต้อง (คุณตอบ '{u_ans3}')")
 
     if u_ans4 == "mango":
-        st.success("✅ ข้อ 4: ถูกต้อง")
+        st.success("ข้อ 4: ถูกต้อง")
         score += 1
     else:
-        st.error(f"❌ ข้อ 4: ยังไม่ถูกต้อง (คุณตอบ '{u_ans4}')")
+        st.error(f"ข้อ 4: ยังไม่ถูกต้อง (คุณตอบ '{u_ans4}')")
 
     if u_ans5 == "cherry":
-        st.success("✅ ข้อ 5: ถูกต้อง")
+        st.success("ข้อ 5: ถูกต้อง")
         score += 1
     else:
-        st.error(f"❌ ข้อ 5: ยังไม่ถูกต้อง (คุณตอบ '{u_ans5}')")
+        st.error(f"ข้อ 5: ยังไม่ถูกต้อง (คุณตอบ '{u_ans5}')")
 
     if u_ans6 == "avocado":
-        st.success("✅ ข้อ 6: ถูกต้อง")
+        st.success("ข้อ 6: ถูกต้อง")
         score += 1
     else:
-        st.error(f"❌ ข้อ 6: ยังไม่ถูกต้อง (คุณตอบ '{u_ans6}')")
+        st.error(f"ข้อ 6: ยังไม่ถูกต้อง (คุณตอบ '{u_ans6}')")
 
     if u_ans7 == "orange":
-        st.success("✅ ข้อ 7: ถูกต้อง")
+        st.success("ข้อ 7: ถูกต้อง")
         score += 1
     else:
-        st.error(f"❌ ข้อ 7: ยังไม่ถูกต้อง (คุณตอบ '{u_ans7}')")
+        st.error(f"ข้อ 7: ยังไม่ถูกต้อง (คุณตอบ '{u_ans7}')")
 
     if u_ans8 == "blueberry":
-        st.success("✅ ข้อ 8: ถูกต้อง")
+        st.success("ข้อ 8: ถูกต้อง")
         score += 1
     else:
-        st.error(f"❌ ข้อ 8: ยังไม่ถูกต้อง (คุณตอบ '{u_ans8}')")
+        st.error(f"ข้อ 8: ยังไม่ถูกต้อง (คุณตอบ '{u_ans8}')")
 
     if u_ans9 == "lemon":
-        st.success("✅ ข้อ 9: ถูกต้อง")
+        st.success("ข้อ 9: ถูกต้อง")
         score += 1
     else:
-        st.error(f"❌ ข้อ 9: ยังไม่ถูกต้อง (คุณตอบ '{u_ans9}')")
+        st.error(f"ข้อ 9: ยังไม่ถูกต้อง (คุณตอบ '{u_ans9}')")
 
     if u_ans10 == "watermelon":
-        st.success("✅ ข้อ 10: ถูกต้อง")
+        st.success("ข้อ 10: ถูกต้อง")
         score += 1
     else:
-        st.error(f"❌ ข้อ 10: ยังไม่ถูกต้อง (คุณตอบ '{u_ans10}')")
+        st.error(f"ข้อ 10: ยังไม่ถูกต้อง (คุณตอบ '{u_ans10}')")
 
-    st.info(f"🏆 ได้คะแนนรวม: {score} คะแนน")
+    st.info(f"ได้คะแนนรวม: {score} คะแนน จาก 10 คะแนน")
 
     if score == 10:
         st.success("🎉 You win!")
     else:
-        st.error("💀 You lose!")
+        st.error("You lose!")
 
     if st.button("🔄 เล่นอีกครั้ง"):
         reset_game()
@@ -133,7 +138,7 @@ if st.button("🎮 เริ่มเล่นเกม"):
 
 if "start" in st.session_state and not st.session_state.is_ended:
 
-    time_left = int(30 - (time.time() - st.session_state.start))
+    time_left = int(60 - (time.time() - st.session_state.start))
 
     if time_left > 0:
         st.info(f"⏳ เวลาที่เหลือ: {time_left} วินาที")
