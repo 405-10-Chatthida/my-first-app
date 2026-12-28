@@ -115,7 +115,7 @@ def show_result_dialog(ans1, ans2, ans3, ans4, ans5, ans6, ans7, ans8, ans9, ans
     else:
         st.error(f"❌ ข้อ 10: ยังไม่ถูกต้อง (คุณตอบ '{u_ans10}')")
 
-    st.info(f"🏆 ได้คะแนนรวม: {score} คะแนน จาก 10 คะแนน")
+    st.info(f"🏆 ได้คะแนนรวม: {score} คะแนน")
 
     if score == 10:
         st.success("🎉 You win!")
@@ -127,9 +127,11 @@ def show_result_dialog(ans1, ans2, ans3, ans4, ans5, ans6, ans7, ans8, ans9, ans
         st.rerun()
 
 
-st.button("🎮 เริ่มเล่นเกม", on_click=reset_game)
+if st.button("🎮 เริ่มเล่นเกม"):
+    reset_game()
+    st.rerun()
 
-if "start" in st.session_state and not st.session_state.get("is_ended", False):
+if "start" in st.session_state and not st.session_state.is_ended:
 
     time_left = int(30 - (time.time() - st.session_state.start))
 
@@ -138,55 +140,16 @@ if "start" in st.session_state and not st.session_state.get("is_ended", False):
 
         st.divider()
 
-        ans1 = st.text_input(
-            "ข้อ 1: An `a__le` a day keeps the doctor away. 🍎",
-            key="ans1_val"
-        )
-
-        ans2 = st.text_input(
-            "ข้อ 2: Cats love to eat `f__h`. 🐟",
-            key="ans2_val"
-        )
-
-        ans3 = st.text_input(
-            "ข้อ 3: 🍌 Banana",
-            key="ans3_val"
-        )
-
-        ans4 = st.text_input(
-            "ข้อ 4: 🥭 Mango",
-            key="ans4_val"
-        )
-
-        ans5 = st.text_input(
-            "ข้อ 5: 🍒 Cherry",
-            key="ans5_val"
-        )
-
-        ans6 = st.text_input(
-            "ข้อ 6: 🥑 Avocado",
-            key="ans6_val"
-        )
-
-        ans7 = st.text_input(
-            "ข้อ 7: 🍊 Orange",
-            key="ans7_val"
-        )
-
-        ans8 = st.text_input(
-            "ข้อ 8: 🫐 Blueberry",
-            key="ans8_val"
-        )
-
-        ans9 = st.text_input(
-            "ข้อ 9: 🍋 Lemon",
-            key="ans9_val"
-        )
-
-        ans10 = st.text_input(
-            "ข้อ 10: 🍉 Watermelon",
-            key="ans10_val"
-        )
+        ans1 = st.text_input("ข้อ 1: A__le 🍎", key="ans1_val")
+        ans2 = st.text_input("ข้อ 2: F__h 🐟", key="ans2_val")
+        ans3 = st.text_input("ข้อ 3: B____a 🍌", key="ans3_val")
+        ans4 = st.text_input("ข้อ 4: M___o 🥭", key="ans4_val")
+        ans5 = st.text_input("ข้อ 5: C____y 🍒", key="ans5_val")
+        ans6 = st.text_input("ข้อ 6: A______o 🥑", key="ans6_val")
+        ans7 = st.text_input("ข้อ 7: O____e 🍊", key="ans7_val")
+        ans8 = st.text_input("ข้อ 8: B_______y 🫐", key="ans8_val")
+        ans9 = st.text_input("ข้อ 9: L____n 🍋", key="ans9_val")
+        ans10 = st.text_input("ข้อ 10: W_________n 🍉", key="ans10_val")
 
         st.divider()
 
@@ -216,4 +179,4 @@ if st.session_state.get("is_ended", False):
     )
 
 st.divider()
-st.write("นางสาวฉัตรธิดา ยศถานี เลขที่ 10 ม.4/5")
+st.write("ฉัตรธิดา ยศถานี ม.4/5 เลขที่ 10")
