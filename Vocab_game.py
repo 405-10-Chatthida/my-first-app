@@ -44,9 +44,9 @@ def show_result_dialog(ans1, ans2):
     st.info(f"ได้คะแนนรวม: {score} คะแนน จาก 2 คะแนน")
 
     if score == 2:
-        st.success("🎉 You win!")
+        st.success("🎉 คุณชนะแล้ว!")
     else:
-        st.error("You lose!")
+        st.error("คุณแพ้แล้ว!")
 
     if st.button("🔄 เล่นอีกครั้ง"):
         reset_game()
@@ -61,7 +61,7 @@ if "start" in st.session_state and not st.session_state.is_ended:
 
     time_left = int(60 - (time.time() - st.session_state.start))
 
-    if time_left > 0:
+if time_left > 0:
         st.info(f"⏳ เวลาที่เหลือ: {time_left} วินาที")
 
         st.divider()
@@ -78,7 +78,7 @@ if "start" in st.session_state and not st.session_state.is_ended:
         time.sleep(1)
         st.rerun()
 
-    else:
+else:
         st.session_state.is_ended = True
         st.rerun()
 
